@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>세계 종교 계통도</title>
+<meta name="claude:search" content="세계 주요 종교와 종파의 갈래를 보여 주는 한국어 계통도. 시간순 계보 그림에서 종교를 누르면 아래 나무에서 설명이 펼쳐진다. 여섯 계통, 영향 관계, 학계 논쟁, 신자 수를 담았다. 종교 족보, 종교 가계도, religion family tree.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@600;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b2027);--ink:light-dark(#12282e,#e9f2f2);--sub:light-dark(#4b6167,#a9bfc3);--line:light-dark(#cfdadc,#2c4850);--soft:light-dark(#eef4f4,#12303a);--deep:#0d3b45;
+--A:light-dark(#a3541a,#ffc07a);--B:light-dark(#b3264a,#ff9aac);--C:light-dark(#6d4bb0,#cdb5ff);--D:light-dark(#0f6d8c,#86d3f2);--E:light-dark(#a02a86,#f7a3e0);--F:light-dark(#5c6b12,#d2e07a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+h1,h2{font-family:Hahmlet,"Nanum Myeongjo",serif;line-height:1.15;margin:0 0 12px;font-weight:700}h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(26px,3.4vw,36px)}
+p{max-width:66ch;margin:0 0 16px}a{color:inherit}
+button,input{font:inherit;color:inherit}:focus-visible{outline:3px solid #ff7a59;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#top{background:var(--deep);color:#f2f8f7;--A:#ffc07a;--B:#ff9aac;--C:#cdb5ff;--D:#86d3f2;--E:#f7a3e0;--F:#d2e07a}
+#map{display:block;width:100%;height:850px}#map text{font:500 13px "IBM Plex Sans KR","Malgun Gothic",sans-serif;fill:#f2f8f7;paint-order:stroke;stroke:#0d3b45;stroke-width:4px;stroke-linejoin:round}
+#map .fam{font-weight:600;font-size:14px}#map .ax{fill:#a9c6c9}#map g[role]{cursor:pointer}#map g[role]:hover text{text-decoration:underline}
+#top small{display:block;max-width:80ch;font-size:14px;color:#c3d8d9;margin-top:8px}
+</style>
+<header class="band" id="top"><div class="in">
+<h1>세계 종교 계통도</h1>
+<p>종교는 한 그루 나무가 아니라 여섯 갈래의 숲에 가깝습니다. 이름을 누르면 아래에서 설명이 펼쳐집니다.</p>
+<svg id="map" role="group" aria-label="종교의 성립과 분화를 시간순으로 그린 계통도"></svg>
+<small>가로 위치는 성립·분화 시기입니다. 고대 종교의 연대는 대부분 추정이며, 신토는 『고사기』가 쓰인 712년에 두었습니다. 기원을 알 수 없는 무속·중국 민간신앙·아프리카 전통 종교·아메리카 원주민 종교는 아래 나무에만 있습니다.</small>
+</div></header>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.tools input{flex:1 1 220px;max-width:380px}
+.tools input,.tools button{min-height:44px;padding:8px 14px;border:1px solid var(--sub);border-radius:6px;background:var(--bg)}.tools button{cursor:pointer}.tools button:hover{background:var(--soft)}
+.key{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:14px;color:var(--sub);margin:0 0 24px;padding:0;list-style:none}
+.key i{display:inline-block;width:30px;margin-right:8px;vertical-align:middle;border-top:2px solid}
+.key .r i{border-top:6px double}.key .p i{border-top:2px dashed}
+#tree{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;align-items:start}@media(max-width:860px){#tree{grid-template-columns:minmax(0,1fr)}}
+.f{margin:0 0 32px;color:var(--c)}.f h3{font:700 22px/1.3 Hahmlet,serif;margin:0;padding:0 0 4px}.f>p{font-size:15px;color:var(--sub);margin:0 0 6px}
+#tree ul{list-style:none;margin:0;padding:0 0 0 14px}
+#tree li{position:relative;padding-left:16px}
+#tree li::before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:2px solid var(--c)}#tree li:last-child::before{bottom:auto;height:23px}
+#tree li::after{content:"";position:absolute;left:0;top:22px;width:14px;border-top:2px solid var(--c)}
+#tree li.p::after{border-top-style:dashed}#tree li.r::after{border-top:6px double var(--c);top:20px}
+summary{list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;min-height:44px;padding:9px 6px;cursor:pointer;color:var(--ink);border-radius:6px}summary::-webkit-details-marker{display:none}summary:hover{background:var(--soft)}
+summary b{font-weight:600}summary .k b::before{content:"";display:inline-block;width:9px;height:9px;border:2px solid var(--c);margin-right:8px}summary .religion b::before{background:var(--c);border-radius:50%}summary .branch b::before{border-radius:50%}
+summary span+span{font-size:14px;color:var(--sub)}summary em{font-style:normal;font-size:13px;color:var(--sub);margin-left:auto}
+.hit>details>summary{background:light-dark(#ffe1d8,#5b2c20)}
+.d{display:none;background:var(--soft);color:var(--ink);padding:14px 16px;border-radius:6px;margin:0 0 8px;font-size:15px}.show>details>.d{display:block}
+.d p{margin:0 0 8px}.d dl{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:3px 8px;margin:0}.d dt{color:var(--sub)}.d dd{margin:0}
+.d a{display:inline-block;padding:3px 0}
+</style>
+<main>
+<section class="band" id="explore"><div class="in">
+<h2>눌러서 펼쳐보기</h2>
+<div class="tools"><input id="q" type="search" placeholder="종교·종파 찾기 (예: 감리교)" aria-label="종교·종파 찾기"><button id="all">구조 모두 펼치기</button><button id="none">모두 접기</button></div>
+<p id="msg" role="status" style="margin:0;font-size:14px"></p>
+<ul class="key"><li><i></i>직접 갈라짐·이어짐</li><li class="r"><i></i>이름을 바꿈</li><li class="p"><i></i>한 묶음이지만 분파는 아님</li><li>● 종교</li><li>○ 종파·교단</li><li>□ 학파·전통·운동</li></ul>
+<div id="tree"></div>
+</div></section>
+
+<style>
+#inf{background:var(--soft)}.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px 40px;margin:20px 0 0;padding:0;list-style:none}
+.flow b{display:block;font-size:17px;font-weight:600}.flow i{display:inline-block;width:34px;border-top:2px dashed #e0532f;margin:0 8px;vertical-align:middle}
+#deb .q{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.3fr);gap:6px 28px;padding:18px 0;border-top:1px solid var(--line)}#deb h3{font-size:18px;line-height:1.35;margin:0}#deb p{margin:0;font-size:15px}#deb .z{grid-column:2/-1;font-weight:600}
+@media(max-width:700px){#deb .q{grid-template-columns:minmax(0,1fr)}#deb .z{grid-column:auto}}
+</style>
+<section class="band" id="inf"><div class="in"><h2>갈라진 것이 아니라 영향을 준 관계</h2>
+<p>생각이나 의례를 받아들였지만 공동체가 갈라져 나온 것은 아닙니다. 집안으로 치면 부모·자식이 아니라 이웃 사이입니다.</p><ul class="flow" id="flow"></ul></div></section>
+
+<section class="band" id="deb"><div class="in"><h2>학계 견해가 갈리는 부분</h2><p>아래 항목은 정답이 정해지지 않았습니다. 이 계통도의 배치도 하나의 정리 방식입니다.</p><div id="debs"></div></div></section>
+
+<style>
+#pop{background:var(--deep);color:#f2f8f7;--line:#3a656d;--sub:#c3d8d9}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px}@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+#pop h3{font-size:19px;margin:0 0 12px}.bar{margin:0 0 10px}.bar div{display:flex;justify-content:space-between;gap:12px}.bar i{display:block;height:12px;background:#ffc07a;min-width:2px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:right;padding:9px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{font-weight:500;color:var(--sub)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 3px}}
+#pop p{font-size:14px;color:var(--sub);margin:12px 0 0}#src ul{padding-left:20px;columns:2 320px;gap:40px;font-size:15px}#src li{margin:0 0 6px;break-inside:avoid}
+</style>
+<section class="band" id="pop"><div class="in"><h2>신자 수</h2><div class="two">
+<div><h3>세계, 2020년 기준</h3><div id="bars"></div><p>Pew Research Center가 2025년 6월에 발표한 추정치입니다. ‘기타 종교’에는 바하이교·도교·자이나교·시크교·민간신앙 등이 들어갑니다.</p></div>
+<div><h3>한국, 조사마다 다른 결과</h3><table><thead><tr><th>조사</th><th>개신교</th><th>불교</th><th>천주교</th><th>무종교</th></tr></thead><tbody>
+<tr><td>2025 인구주택총조사</td><td>17.1%</td><td>10.5%</td><td>6.7%</td><td>65.2%</td></tr><tr><td>2015 인구주택총조사</td><td>19.7%</td><td>15.5%</td><td>7.9%</td><td>56.1%</td></tr><tr><td>한국갤럽 2025</td><td>18%</td><td>16%</td><td>6%</td><td>약 60%</td></tr><tr><td>한국리서치 2024</td><td>20%</td><td>17%</td><td>11%</td><td>51%</td></tr></tbody></table>
+<p>총조사는 전 연령, 갤럽은 만 19세 이상, 한국리서치는 18세 이상이 대상이라 그대로 비교하기 어렵습니다. 총조사의 개신교에는 성공회·여호와의 증인·통일교·후기성도교회 응답도 들어간다는 보도가 있습니다(2015년 조사 기준).</p>
+<p>천주교는 교회 통계로 600만 6,832명(2025년 말)이지만, 총조사 응답자는 330만 4,002명입니다.</p></div>
+</div></div></section>
+
+<section class="band" id="src"><div class="in"><h2>출처와 한계</h2>
+<p>확인된 출처가 없는 종파별 신자 수는 싣지 않았습니다. 종단이 스스로 밝힌 숫자는 ‘자체 집계’라고 적었습니다. 총조사 수치는 언론 보도로 확인했고, 일부 종파의 연대는 백과사전류의 통설을 따랐습니다. 세부 교단(예장통합·합동 등)은 다루지 않습니다.</p><ul id="srcs"></ul></div></section>
+</main>
+
+<script>
+{
+// 한 줄 = id | 부모 | 관계(s 분파, r 개칭, p 분파 아님) | 종류 | 이름 | 원어 | 시기 | 지역 | 인물 | 설명 | 신자 수
+const FAM={A:['아브라함 계통','아브라함을 공통 조상으로 여기는 유일신 종교'],B:['인도 계통','업·윤회·해탈이라는 물음을 공유하는 종교'],C:['이란 계통','인도 베다 종교와 먼 공통 조상을 둔 종교'],D:['동아시아 계통','조상 제사, 자연의 도, 신령 신앙에서 자란 종교'],E:['한국 종교','한반도에서 자라거나 새로 생긴 종교'],F:['그 밖의 전통','한 종교가 아니라 여러 전통을 묶은 갈래']};
+const RAW=`jud|A|p|religion|유대교|Judaism|제2성전기(기원전 6세기~)에 체계 형성|레반트|아브라함·모세(전통), 랍비들|율법(토라)과 신과의 계약을 중심에 둔 유일신교입니다. 전통은 모세 시대를 시작으로 보고, 학계는 70년 성전 파괴 뒤 오늘날의 랍비 유대교가 자리 잡았다고 봅니다.|1,480만 명(2020, Pew)
+orth|jud|s|branch|정통파|Orthodox|19세기|유럽||근대화 흐름에 맞서 율법을 그대로 지키려 합니다. 하레디와 현대 정통파가 여기에 속합니다.|미국 유대인 성인의 9%(2020, Pew)
+refj|jud|s|branch|개혁파|Reform|19세기 초|독일||계몽주의에 맞춰 율법을 윤리 중심으로 다시 풀이했습니다.|미국 유대인 성인의 37%(2020, Pew)
+cons|jud|s|branch|보수파|Conservative / Masorti|19세기 말~20세기 초|독일→미국||율법은 지키되 역사에 따른 변화도 인정하는, 개혁파와 정통파의 중간 노선입니다.|미국 유대인 성인의 17%(2020, Pew)
+recon|jud|s|branch|재건파|Reconstructionist|20세기|미국|모르데카이 캐플런|유대교를 ‘진화하는 문명’으로 이해합니다.|
+kara|jud|s|branch|카라이파|Karaism|8~9세기|바그다드 일대|아난 벤 다비드(전통)|랍비들의 구전 율법을 거부하고 성경만 인정합니다.|
+chr|jud|s|religion|기독교|Christianity|1세기|유대 지방|예수, 바울|유대교 안의 메시아(구원자) 운동에서 시작해 별도 종교가 되었습니다. 예수를 그리스도로 고백합니다.|23억 명(2020, Pew)
+east|chr|s|branch|동방교회|Church of the East|431년 에페소 공의회 이후|페르시아||그리스도의 신성과 인성을 어떻게 구분할지를 두고 갈라졌습니다. 당나라에 전해진 경교가 이 교회입니다.|
+orie|chr|s|branch|오리엔트 정교회|Oriental Orthodox|451년 칼케돈 공의회 이후|이집트·에티오피아·아르메니아·시리아||그리스도에게 ‘두 본성’이 있다는 칼케돈의 정리를 거부했습니다. 콥트·에티오피아·아르메니아 교회 등입니다.|
+eort|chr|s|branch|동방 정교회|Eastern Orthodox|1054년 상호 파문, 실제 분열은 점진적|비잔티움→동유럽||교황의 권한과 신앙고백 문구 문제로 서방과 갈라졌습니다. 지역별 독립 교회들이 모인 형태입니다.|약 2억 6,000만 명(2010, Pew, 오리엔트 정교회 포함)
+cath|chr|s|branch|로마 가톨릭|Roman Catholic|1054년 동서 분열로 구분|로마·서유럽|교황|교황을 중심으로 한 교회입니다. 가톨릭은 스스로를 사도 시대부터 이어진 교회로 이해합니다.|세례 신자 14억 2,200만 명(2024, 교황청)
+prot|cath|s|branch|개신교|Protestantism|1517년|독일 등|마르틴 루터|면벌부 비판에서 시작해 ‘오직 성경, 오직 믿음’을 내세우며 교황의 권위에서 벗어났습니다.|약 8억 100만 명(2010, Pew, 넓은 정의)
+luth|prot|s|branch|루터교|Lutheran|1517~1530년|독일·북유럽|루터|사람은 행위가 아니라 믿음으로 의롭다고 인정받는다고 가르칩니다. 전통 예배 형식을 비교적 많이 남겼습니다.|
+pres|prot|s|branch|개혁교회·장로교|Reformed / Presbyterian|1520~1560년대|스위스·스코틀랜드|츠빙글리, 칼뱅, 녹스|하나님의 주권을 강조하고, 신자 대표인 장로들이 교회를 함께 운영합니다.|
+anab|prot|s|branch|재세례파|Anabaptist|1525년|스위스|콘라트 그레벨 등|유아세례를 인정하지 않고 스스로 믿음을 고백한 사람에게만 세례를 줍니다. 평화주의 전통이 강하며 메노나이트 등이 있습니다.|
+angl|prot|s|branch|성공회|Anglican|1534년|잉글랜드|헨리 8세, 크랜머|왕이 로마와 관계를 끊은 정치적 분리에서 시작했습니다. 가톨릭과 개혁 전통을 함께 지닌다고 이해합니다.|
+bapt|angl|s|branch|침례교|Baptist|1609년|암스테르담의 영국 분리주의자|존 스마이스|영국 국교회를 떠난 분리주의자들에게서 나왔습니다. 믿음을 고백한 사람의 침례와 개별 교회의 자율을 강조합니다.|
+meth|angl|s|branch|감리교|Methodist|1730년대 운동, 1784년 미국에서 교단화|영국|존·찰스 웨슬리|성공회 안에서 일어난 경건한 삶 운동이 독립했습니다.|
+holi|meth|s|tradition|성결운동|Holiness movement|19세기|미국||웨슬리의 성화(거룩한 삶) 가르침을 강조한 부흥 운동입니다.|
+pent|holi|s|branch|오순절|Pentecostal|1901~1906년|미국 로스앤젤레스 등|찰스 파럼, 윌리엄 시모어|방언과 치유 같은 성령 체험을 강조합니다. 20세기에 빠르게 늘었습니다.|
+rest|chr|p|branch|후기성도교회·여호와의 증인|Latter-day Saints, Jehovah’s Witnesses|19세기|미국|조지프 스미스, 찰스 러셀 등|서로 다른 두 교단입니다. 초기 교회의 회복을 내세우고 스스로를 기독교로 이해하지만, 삼위일체를 전통 방식으로 받아들이지 않아 다수 교회는 다르게 분류합니다.|
+isl|A|p|religion|이슬람교|Islam|610년 계시 시작, 622년 헤지라|아라비아|무함마드|경전 꾸란과 예언자의 본보기(순나)를 따르는 유일신교입니다. 유대교·기독교의 예언자들도 인정하지만 두 종교에서 갈라져 나온 분파는 아닙니다.|20억 명(2020, Pew)
+sunn|isl|s|branch|수니파|Sunni|632년 이후 형성|이슬람권 전역||무함마드 사후 공동체가 세운 칼리프(후계자)를 정통으로 인정합니다.|무슬림의 87~90%(2009, Pew)
+law|sunn|p|tradition|네 법학파|Madhhab|8~9세기|이슬람권 전역|하나피·말리키·샤피이·한발리|종파가 아니라 이슬람 법을 풀이하는 학파입니다. 서로를 정통으로 인정합니다.|
+shia|isl|s|branch|시아파|Shia|632년 계승 논쟁, 680년 카르발라 사건|이라크·이란|알리와 후손 이맘|지도자 자리는 무함마드의 사위 알리의 혈통에 있다고 봅니다. 그 지도자를 이맘이라고 부릅니다.|무슬림의 10~13%(2009, Pew)
+zayd|shia|s|branch|자이드파|Zaydi|740년 봉기 이후|예멘|자이드 이븐 알리|이맘의 자격을 비교적 넓게 인정해 수니파와 가까운 편입니다.|
+isma|shia|s|branch|이스마일파|Ismaili|765년 이후|이라크·이집트|이스마일|6대 이맘이 죽은 뒤 7대 이맘을 누구로 볼지를 두고 갈라졌습니다. 파티마 왕조를 이끌었습니다.|
+druz|isma|s|religion|드루즈교|Druze / al-Muwaḥḥidūn|1017년|파티마 왕조 이집트|함자 이븐 알리, 알하킴|이스마일파에서 나와 칼리프 알하킴을 신성하게 여겼습니다. 1043년 이후 개종자를 받지 않으며, 신자 다수는 스스로를 무슬림으로 보지 않습니다.|100만 명 이상(2016, Pew)
+twel|shia|s|branch|열두 이맘파|Twelver|874년 12대 이맘의 은둔 이후|이라크·이란||숨은 12대 이맘이 다시 오기를 기다립니다. 시아파의 다수입니다.|
+babi|twel|s|religion|바브교|Bábism|1844년|이란|바브|구세주를 기다리던 시아파 분위기 속에서 새로운 계시를 선포했습니다.|
+baha|babi|s|religion|바하이교|Bahá’í Faith|1863년 선언|이란→오스만 제국|바하올라|바브교에서 자랐습니다. 여러 종교의 창시자가 모두 같은 신을 드러냈다고 봅니다. 신자들은 바브의 선언이 있던 1844년을 시작으로 셉니다.|약 800만 명(2020, 자체 집계)
+ibad|isl|s|branch|이바디파|Ibadi|7세기 후반|오만|이븐 이바드(전통)|초기의 하와리즈 계열에서 나온 온건한 갈래로, 오만에서 다수를 이룹니다.|
+sufi|isl|p|tradition|수피즘|Sufism|8~9세기부터|이슬람권 전역|가잘리, 루미 등|종파가 아니라 신과의 합일을 추구하는 수행 전통입니다. 수니파와 시아파 양쪽에 있습니다.|
+ahma|isl|p|branch|아흐마디야|Ahmadiyya|1889년|영국령 인도|미르자 굴람 아흐마드|스스로를 무슬림으로 이해하지만, 창시자의 메시아 주장 때문에 다수 무슬림은 인정하지 않습니다.|
+veda|B|p|religion|베다 종교|Vedic religion|기원전 1500~500년경|북서 인도|리시(성현)들|신들에게 바치는 제사와 찬가가 중심이었습니다. 후기에 우파니샤드 철학이 나왔습니다. 신자 전통은 베다를 영원한 계시로 봅니다.|힌두교로 이어짐
+hind|veda|s|religion|힌두교|Hinduism / Sanātana Dharma|기원전 500~기원후 300년경 형성|인도 아대륙|단일 창시자 없음|베다의 권위와 업·윤회·해탈 개념을 대체로 공유하는 여러 전통의 묶음입니다.|12억 명(2020, Pew)
+vais|hind|s|branch|비슈누파|Vaishnavism|기원전후~중세|인도 전역|라마누자 등|비슈누와 그 화신인 크리슈나·라마에게 헌신합니다.|
+shai|hind|s|branch|시바파|Shaivism|고대~중세|남인도·카슈미르|나야나르 성자들|시바를 최고신으로 섬기며 고행 전통이 있습니다.|
+shak|hind|s|branch|샥티파|Shaktism|중세|벵골·아삼||두르가·칼리 같은 여신을 우주의 힘으로 섬깁니다.|
+smar|hind|s|branch|스마르타파|Smarta|8세기와 연관|남인도|샹카라(전통)|다섯 신을 함께 모시고, 나와 우주의 근원이 둘이 아니라는 철학을 따릅니다.|
+href|hind|s|tradition|근대 개혁운동|Brahmo Samaj, Arya Samaj|19세기|인도|람 모한 로이, 다야난다 사라스와티|우상 숭배와 낡은 관습을 비판하며 힌두 전통을 새롭게 하려 했습니다.|
+shra|B|p|tradition|슈라마나 운동|Śramaṇa|기원전 6~5세기경|갠지스 유역|출가 수행자들|베다의 권위와 제사를 거부한 출가 수행자들의 흐름입니다. 하나의 교단이 아니라 자이나교와 불교가 나온 배경입니다.|
+jain|shra|p|religion|자이나교|Jainism|기원전 6~5세기|갠지스 유역|마하비라|살아 있는 것을 해치지 않는 불살생과 고행을 철저히 지킵니다. 신자들은 마하비라를 24번째 스승으로 봅니다.|
+diga|jain|s|branch|공의파|Digambara|1세기경부터 점진 분리, 5세기 확정|남인도||남성 수행승은 옷도 소유로 보아 입지 않습니다.|
+svet|jain|s|branch|백의파|Śvetāmbara|1세기경부터 점진 분리, 5세기 확정|서인도||수행자가 흰옷을 입고, 독자적인 경전 묶음을 인정합니다.|
+budd|shra|p|religion|불교|Buddhism|기원전 5세기경|북인도·네팔|고타마 싯다르타|괴로움의 원인과 그 해결을 가르치며, 영원히 변치 않는 ‘나’는 없다고 봅니다.|3억 2,400만 명(2020, Pew)
+nika|budd|s|branch|초기 부파불교|Early schools|붓다 입멸 100년경부터|인도||계율 해석 문제로 상좌부 계열과 대중부 계열이 갈라졌습니다.|
+ther|nika|s|branch|상좌부|Theravāda|기원전 3세기 스리랑카 전래|스리랑카·동남아||팔리어 경전을 따르고, 스스로 수행해 번뇌를 끊은 아라한을 이상으로 삼습니다.|
+maha|budd|s|branch|대승불교|Mahāyāna|기원전후|인도→동아시아|나가르주나 등|나만이 아니라 모든 존재를 구하려는 보살을 이상으로 삼습니다. 한 번에 갈라진 교단이라기보다 여러 부파 안에서 자란 운동입니다.|
+tian|maha|s|tradition|천태종|Tiantai / 天台|6세기|중국|지의|『법화경』을 중심으로 이론 공부와 명상을 함께합니다.|
+huay|maha|s|tradition|화엄종|Huayan / 華嚴|7세기|중국|법장 등|모든 것이 서로 이어져 있다는 『화엄경』의 세계관을 따릅니다. 한국 불교에도 큰 영향을 주었습니다.|
+pure|maha|s|tradition|정토종|Pure Land / 淨土|중국 5~7세기, 일본 1175년|중국·일본|담란, 선도, 호넨, 신란|아미타불의 힘에 기대어 염불로 극락에 태어나기를 바랍니다.|
+chan|maha|s|tradition|선종|Chan·Zen·Seon / 禪|6~8세기|중국|보리달마(전통), 혜능|경전보다 참선으로 자기 본성을 깨닫는 데 힘씁니다.|
+nich|tian|s|tradition|일련계|Nichiren / 日蓮|1253년|일본|니치렌|천태종 승려였던 니치렌이 시작했습니다. 『법화경』의 제목을 외는 수행이 중심입니다.|
+kbud|maha|p|tradition|한국 불교 종단|Korean Buddhism|근현대 종단 성립|한국||한국 불교는 4세기에 전해졌습니다. 아래는 오늘날의 대표 종단입니다.|518만 4,182명(2025 총조사, 불교 전체)
+jogy|kbud|s|branch|대한불교조계종|曹溪宗|1962년 통합종단|한국|도의, 지눌, 태고 보우|참선을 중심에 두고 여러 수행을 아우릅니다. 독신 승려의 종단입니다.|1,200만 명(2018, 자체 집계)
+taeg|jogy|s|branch|한국불교태고종|太古宗|1970년|한국|박대륜|독신 승려와 결혼한 승려 사이의 갈등 끝에 분리했습니다. 승려의 혼인을 인정합니다.|600만 명(2018, 자체 집계)
+cheo|kbud|p|branch|대한불교천태종|天台宗|1966년 개창 선포|단양 구인사|상월원각|조선 시대에 사라진 천태종을 다시 세운 종단입니다.|250만 명(2018, 자체 집계)
+vajr|maha|s|branch|금강승(밀교)|Vajrayāna|7~8세기|인도→티베트·몽골|파드마삼바바(전통)|진언과 만다라를 쓰는 의례가 발달했습니다. 티베트의 닝마·카규·사캬·겔룩파가 대표적입니다.|
+sikh|B|p|religion|시크교|Sikhism|구루 나나크(1469~1539), 1699년 칼사 창설|펀자브|구루 나나크 등 10대 구루|한 신을 믿고 카스트 차별을 거부합니다. 경전 『구루 그란트 사히브』를 영원한 스승으로 모십니다.|약 2,500만 명(2015, Pew)
+zoro|C|p|religion|조로아스터교|Zoroastrianism|기원전 1500~500년 사이|동이란·중앙아시아|자라투스트라|선한 신 아후라 마즈다와 악의 대립, 최후의 심판을 가르칩니다. 사산 왕조의 국교였고, 인도의 파르시 공동체가 잘 알려져 있습니다.|
+mani|C|p|religion|마니교|Manichaeism|3세기|메소포타미아|마니|조로아스터교·기독교·불교의 요소를 의도적으로 합쳐 빛과 어둠의 대립을 가르쳤습니다. 조로아스터교의 분파는 아닙니다.|소멸
+conf|D|p|religion|유교|Confucianism / 儒敎|기원전 6~5세기|중국|공자, 맹자, 주희|어짊(仁)과 예절, 효와 조상 제사를 중시합니다. 12세기 성리학으로 체계가 새로워졌습니다.|한국 2만 4,655명(2025 총조사)
+daoi|D|p|religion|도교|Daoism / 道敎|교단은 2세기, 사상은 기원전 4~3세기|중국|노자(실존 논쟁), 장도릉|자연의 이치인 도(道)를 따르고 불로장생과 신선을 추구합니다.|
+zhen|daoi|s|branch|정일도|Zhengyi / 正一道|142년 천사도에서 시작, 14세기 초 통합|중국 남부|장도릉|결혼한 도사가 부적과 제례를 맡습니다.|
+quan|daoi|s|branch|전진도|Quanzhen / 全眞道|1167년경|중국 북부|왕중양|출가해 몸 안의 기운을 닦습니다. 유교·불교·도교가 하나로 통한다고 봅니다.|
+folk|D|p|tradition|중국 민간신앙|Chinese folk religion|고대~현재|중화권||조상과 마조·관우 같은 신을 모십니다. 교단 없이 생활 속에서 이어집니다.|
+shin|D|p|religion|신토|Shintō / 神道|기원 불명, 『고사기』 712년|일본||자연과 조상 등에 깃든 가미(신령)를 신사에서 모십니다.|
+sshr|shin|p|branch|신사신토|Shrine Shintō|고대~현재|일본||전국의 신사를 중심으로 한 신토입니다. 1868~1945년에는 국가가 관리한 ‘국가신토’ 시기가 있었습니다.|
+ssec|shin|p|branch|교파신토|Sect Shintō|19세기|일본||메이지 시대에 정부가 별도 교단으로 인정한 신토 계열 종교들입니다.|
+musk|E|p|tradition|무속|Musok / 巫俗|기원 불명|한반도|무당|굿을 통해 신령과 사람을 이어 줍니다. 다른 종교에도 바탕 문화로 영향을 주었습니다.|총조사 항목 없음
+dong|E|p|religion|동학|Donghak / 東學|1860년|경주|최제우, 최시형|사람은 누구나 한울님을 모신다는 시천주(侍天主)를 가르쳤습니다. 1894년 동학농민운동의 바탕이 되었습니다.|천도교로 이어짐
+chon|dong|r|religion|천도교|Cheondogyo / 天道敎|1905년 개칭|한국|손병희|동학이 이름을 바꾼 종교입니다. 사람이 곧 하늘이라는 인내천(人乃天)을 내세우고 3·1운동을 주도한 세력 중 하나였습니다.|1만 9,132명(2025 총조사)
+jeun|E|p|religion|증산교 계열|Jeungsanism / 甑山|1901~1902년|전북 모악산 일대|강일순(증산)|묵은 원한을 풀고 새 세상을 연다는 해원상생을 가르쳤습니다. 강일순이 죽은 뒤 수십 개 교파로 나뉘었습니다.|
+boch|jeun|s|branch|보천교|Bocheongyo|1910~20년대|전북 정읍|차경석|일제강점기에 크게 성장했다가 쇠퇴했습니다.|
+daes|jeun|s|branch|대순진리회|Daesoon Jinrihoe|1969년|서울·여주|조철제, 박한경|무극도와 태극도를 거쳐 나왔습니다. 강증산을 구천상제로 믿습니다.|3만 4,446명(2025 총조사)
+jsdo|jeun|s|branch|증산도|Jeung San Do|20세기|대전||강증산을 상제로 믿는 또 다른 교단입니다.|
+daej|E|p|religion|대종교|Daejonggyo / 大倧敎|1909년|서울→만주|나철|단군을 모십니다. 단군교로 시작해 1910년 이름을 바꿨고 항일 독립운동의 기반이 되었습니다. 신자들은 새 창시가 아니라 옛 신앙을 되살린 ‘중광’으로 봅니다.|3,000명(2015 총조사)
+wonb|E|p|religion|원불교|Won Buddhism / 圓佛敎|1916년|전남 영광→익산|박중빈(소태산)|둥근 원(일원상)으로 진리를 나타내고, 불교를 생활에 맞게 새롭게 하려 했습니다.|8만 4,373명(2025 총조사)
+kalias|E|p|tradition|한국 불교 종단|인도 계통에서 보기||||조계종·태고종·천태종은 대승불교에서 이어져, 인도 계통 아래에 두었습니다.|
+afri|F|p|tradition|아프리카 전통 종교|African traditional religions|고대~현재|사하라 이남||요루바·폰·아칸 등 수많은 전통의 묶음입니다. 최고신과 조상, 정령을 모시는 경우가 많습니다.|
+vodo|F|p|religion|부두교|Haitian Vodou|18세기|아이티||폰·요루바·콩고 전통과 가톨릭이 만나 생겼습니다. 정령 로아(lwa)를 섬깁니다.|
+cand|F|p|religion|칸돔블레|Candomblé|19세기|브라질 바이아||요루바의 신 오리샤를 섬기며, 가톨릭 성인과 짝지어 이해하기도 했습니다.|
+sant|F|p|religion|산테리아|Santería / Lucumí|19세기|쿠바||요루바의 오리샤 신앙과 가톨릭 성인 공경이 만나 생겼습니다.|
+nati|F|p|tradition|아메리카 원주민 종교|Native American religions|고대~현재|아메리카||부족마다 다른 전통의 묶음입니다. 근대에는 여러 부족이 함께하는 아메리카 원주민 교회도 생겼습니다.|
+newr|F|p|tradition|현대 신종교|New religious movements|19~20세기|전 세계||서로 관계없는 종교들을 시기로 묶은 이름입니다. 위카(영국), 사이언톨로지(미국), 통일교(1954년 한국, 기독교 배경) 등이 있습니다.|`;
+const N={},kids={};
+RAW.split('\n').forEach(l=>{const [id,par,rel,kind,ko,or,when,where,who,desc,num]=l.split('|');N[id]={id,par,rel,kind,ko,or,when,where,who,desc,num};(kids[par]??=[]).push(id)});
+const famOf=id=>N[id]?famOf(N[id].par):id;
+const INF=[['zoro','jud','종말·부활·천사 관념에 영향을 주었다는 설이 있으나, 정도는 논쟁 중입니다.'],['daoi','chan','무위·자연 같은 노장 사상의 말로 불교를 풀이했습니다.'],['hind','sikh','산트(성자) 전통과 이어진다는 견해가 많지만, 시크교는 독자적 계시를 강조합니다.'],['sufi','sikh','수피즘의 영향도 거론되지만, 두 종교를 섞었다는 설명은 시크교 측이 거부합니다.'],['dong','jeun','새 세상이 열린다는 개벽 사상이 이어졌습니다.'],['jeun','wonb','같은 개벽 사상의 흐름에 놓입니다.'],['budd','wonb','불교 혁신을 내세웠지만 별도의 종교로 섰습니다.'],['zoro','mani','빛과 어둠의 대립 구도를 받아들였습니다. 기독교·불교의 영향도 함께 받았습니다.'],['afri','vodo','노예무역으로 끌려온 사람들의 신앙이 이어졌습니다.'],['afri','cand','요루바 전통이 브라질에서 이어졌습니다.'],['afri','sant','요루바 전통이 쿠바에서 이어졌습니다.'],['cath','vodo','성인 공경이 정령 신앙과 겹쳐졌습니다. 칸돔블레·산테리아도 비슷합니다.']];
+const DEB=[['hind','힌두교는 하나의 종교인가','19세기 서구 학자와 식민 행정이 기독교를 본떠 하나로 묶은 개념이라는 견해','식민 지배 이전에도 공유된 정체성이 있었고, 중심이 여럿인 묶음으로 볼 수 있다는 견해','신자들은 ‘영원한 법(사나타나 다르마)’으로 이해하기도 합니다.'],['conf','유교는 종교인가','신·성직자·내세관이 약하므로 윤리·정치 철학이라는 견해','하늘과 조상에 대한 의례가 있으므로 종교 전통이라는 견해','종교를 어떻게 정의하느냐에 달려 있습니다.'],['sikh','시크교는 어디에 속하나','힌두 신앙과 이슬람 신비주의가 섞였다는 옛 서구 학설','독자적 신학을 갖춘 독립 종교라는, 오늘날 주류 견해','인도 계통 안의 독립 종교로 두었습니다.'],['baha','바하이교는 분파인가','시아파 이슬람에서 나온 분파라는 견해','독자 경전을 지닌 독립 종교라는 견해. 신자들의 이해도 같습니다.','뿌리는 선으로 잇고, 종교로 따로 표시했습니다.'],['shra','불교·자이나교는 베다에서 나왔나','베다와 우파니샤드 사상을 잇거나 고친 것이라는 견해','베다와 별개인 갠지스 동부의 수행 전통에서 나왔다는 견해','힌두교의 자식으로 그리지 않고 나란히 두었습니다.'],['zoro','자라투스트라는 언제 살았나','기원전 1000년 전후 또는 그 이전으로 보는 다수 견해','기원전 7~6세기로 보는 전통 연대','그림에서는 기원전 1000년에 두었습니다.'],['jain','자이나교는 언제 갈라졌나','공의파 전승은 기원전 4세기','백의파 전승은 기원후 82년','학계는 1세기경부터 서서히 갈라졌다고 봅니다.'],['druz','드루즈교는 이슬람인가','이스마일파에서 나왔으므로 이슬람의 한 갈래라는 견해','별도의 종교라는 견해. 신자 다수의 이해도 이쪽입니다.','아흐마디야와 후기성도교회도 비슷하게 ‘뿌리’와 ‘정체성’이 갈리는 경우입니다.']];
+const E=s=>document.getElementById(s),link=(id,t)=>`<a href="#t-${id}" data-go="${id}">${t||N[id].ko}</a>`;
+
+// 나무
+const relText=n=>{const p=N[n.par];if(!p)return'';return n.rel=='s'?`${p.ko}에서 갈라지거나 이어짐`:n.rel=='r'?`${p.ko}이 이름을 바꿈`:`${p.ko} 아래 묶었지만 분파는 아님`};
+const node=id=>{const n=N[id],c=kids[id]||[],al=id=='kalias';
+const f=INF.filter(x=>x[1]==id).map(x=>link(x[0])),t=INF.filter(x=>x[0]==id).map(x=>link(x[1])),d=DEB.find(x=>x[0]==id);
+const rows=[['원어·영어',al?'':n.or],['시기',n.when],['지역',n.where],['인물',n.who],['관계',relText(n)],['신자 수',n.num],['영향 받음',f.join(', ')],['영향 줌',t.join(', ')],['논쟁',d?`<a href="#d-${id}">${d[1]}</a>`:''],['바로가기',al?link('kbud','인도 계통에서 보기'):'']];
+return `<li id="t-${id}" class="${n.rel}"><details><summary><span class="k ${n.kind}"><b>${n.ko}</b></span><span>${al?'':n.when}</span>${c.length?`<em>갈래 ${c.length}</em>`:''}</summary><div class="d"><p>${n.desc}</p><dl>${rows.filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div>${c.length?`<ul>${c.map(node).join('')}</ul>`:''}</details></li>`};
+const fam=f=>`<div class="f" style="--c:var(--${f})"><h3>${FAM[f][0]}</h3><p>${FAM[f][1]}</p><ul>${kids[f].map(node).join('')}</ul></div>`;
+E('tree').innerHTML=`<div>${['A','C','F'].map(fam).join('')}</div><div>${['B','D','E'].map(fam).join('')}</div>`;
+const li=id=>E('t-'+id),det=l=>l.firstElementChild;
+const openUp=l=>{for(let p=l.parentElement.closest('li');p;p=p.parentElement.closest('li'))det(p).open=true};
+const clear=()=>document.querySelectorAll('.hit').forEach(x=>x.classList.remove('hit'));
+const go=id=>{const l=li(id);clear();openUp(l);det(l).open=true;l.classList.add('show','hit');const s=det(l).firstElementChild;s.focus({preventScroll:true});s.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+E('tree').addEventListener('click',e=>{const s=e.target.closest('summary');if(!s)return;e.preventDefault();const d=s.parentElement,l=d.parentElement;if(d.open&&l.classList.contains('show')){d.open=false;l.classList.remove('show')}else{d.open=true;l.classList.add('show')}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();go(a.dataset.go)}});
+E('all').onclick=()=>document.querySelectorAll('#tree li').forEach(l=>{if(l.querySelector('ul'))det(l).open=true});
+E('none').onclick=()=>{clear();E('q').value='';E('msg').textContent='';document.querySelectorAll('#tree li').forEach(l=>{det(l).open=false;l.classList.remove('show')})};
+E('q').oninput=e=>{clear();const v=e.target.value.trim().toLowerCase();if(!v){E('msg').textContent='';return}
+const h=Object.values(N).filter(n=>(n.ko+' '+n.or+' '+n.who+' '+n.desc).toLowerCase().includes(v));h.forEach(n=>{const l=li(n.id);openUp(l);l.classList.add('hit')});E('msg').textContent=h.length?`${h.length}개 항목을 표시했습니다. Enter를 누르면 첫 항목으로 갑니다.`:'일치하는 항목이 없습니다.'};
+E('q').onkeydown=e=>{if(e.key=='Enter'&&!e.isComposing){const v=e.target.value.trim().toLowerCase();if(!v)return;const a=Object.values(N),x=a.find(n=>n.ko.toLowerCase().includes(v))||a.find(n=>(n.or+n.who+n.desc).toLowerCase().includes(v));if(x)go(x.id)}};
+['chr','budd'].forEach(id=>{openUp(li(id));det(li(id)).open=true});li('budd').classList.add('show');
+
+// 시간순 그림: [id, 연도, 이어지는 줄, 끝난 해]
+const T={A:[['jud',-500],['chr',30,'jud'],['east',431,'chr'],['orie',451,'chr'],['eort',1054,'chr'],['cath',1054,'chr'],['prot',1517,'cath'],['isl',610],['sunn',632,'isl'],['shia',632,'isl'],['druz',1017,'shia'],['baha',1863,'shia']],B:[['veda',-1500,,-500],['hind',-500,'veda'],['jain',-500],['budd',-450],['maha',1,'budd'],['vajr',700,'maha'],['sikh',1500]],C:[['zoro',-1000],['mani',240,,1350]],D:[['conf',-500],['daoi',142],['quan',1167,'daoi'],['shin',712]],E:[['chon',1860],['jeun',1901],['daej',1909],['wonb',1916]],F:[['vodo',1750],['cand',1830],['sant',1850]]};
+const LAB={chon:'동학·천도교',druz:'드루즈교',jeun:'증산교 계열'};
+const svg=E('map');
+const draw=()=>{const W=svg.clientWidth;if(!W)return;const x=y=>4+(y+1500)/3530*(W-10),R=21,step=W<620?1000:500;let y=26,o='',b='',at={};
+for(const f in T){y+=22;o+=`<text class="fam" x="2" y="${y}" style="fill:var(--${f})">${FAM[f][0]}</text>`;y+=4;for(const [id,yr,p,end] of T[f]){y+=R;at[id]=y;const X=x(yr),c=`var(--${f})`,left=X>W*.56;
+if(p)b+=`<path d="M${X} ${at[p]}V${y}" stroke="${c}" stroke-width="2" fill="none"/>`;
+b+=`<path d="M${X} ${y}H${x(end??2026)}" stroke="${c}" stroke-width="${N[id].kind=='religion'?4:2}"/>`;
+o+=`<g role="button" tabindex="0" data-go="${id}" aria-label="${LAB[id]||N[id].ko} 설명 보기"><rect x="${left?X-100:X-6}" y="${y-11}" width="${left?108:130}" height="${R}" fill="transparent"/>${left?"":`<rect x="${X+5}" y="${y-9}" width="${(LAB[id]||N[id].ko).length*12.5+9}" height="18" fill="#0d3b45"/>`}<circle cx="${X}" cy="${y}" r="5" fill="#0d3b45" stroke="${c}" stroke-width="3"/><text x="${left?X-10:X+10}" y="${y+4}" text-anchor="${left?'end':'start'}">${LAB[id]||N[id].ko}</text></g>`}}
+let g='';for(let t=W<620?-1000:-1500;t<=2000;t+=step){const n=t<0?`기원전 ${-t}`:t==0?'기원전후':`${t}년`;g+=`<path d="M${x(t)} 22V${y+12}" stroke="#2c5a63"/><text class="ax" x="${x(t)}" y="14" text-anchor="${t==-1500?'start':t==2000?'end':'middle'}">${n}</text>`}
+svg.style.height=y+16+'px';svg.innerHTML=g+b+o};
+const ro=new ResizeObserver(draw);ro.observe(svg);draw();
+svg.onkeydown=e=>{const a=e.target.closest('[data-go]');if(a&&(e.key=='Enter'||e.key==' ')){e.preventDefault();go(a.dataset.go)}};
+
+E('flow').innerHTML=INF.map(([a,b,t])=>`<li><b>${link(a)}<i aria-hidden="true"></i>→ ${link(b)}</b>${t}</li>`).join('');
+E('debs').innerHTML=DEB.map(d=>`<div class="q" id="d-${d[0]}"><h3>${d[1]}</h3><p>${d[2]}</p><p>${d[3]}</p><p class="z">${d[4]}</p></div>`).join('');
+E('bars').innerHTML=[['기독교','23억',28.8],['이슬람교','20억',25.6],['무종교','19억',24.2],['힌두교','12억',14.9],['불교','3억 2,400만',4.1],['기타 종교','1억 7,200만',2.2],['유대교','1,480만',.2]].map(r=>`<div class="bar"><div><span>${r[0]}</span><span>${r[1]} · ${r[2]}%</span></div><i style="width:${r[2]/28.8*100}%"></i></div>`).join('');
+const enc='https://encykorea.aks.ac.kr/Article/';
+E('srcs').innerHTML=[['Pew, 세계 종교 지형 변화 2010~2020','https://www.pewresearch.org/religion/2025/06/09/how-the-global-religious-landscape-changed-from-2010-to-2020/'],['Pew, 정교회 핵심 정리','https://www.pewresearch.org/short-reads/2017/11/08/key-takeaways-about-orthodox-christians/'],['Pew, 세계 기독교 보고서(2011)','https://www.pewresearch.org/wp-content/uploads/sites/20/2011/12/Christianity-fullreport-web.pdf'],['Pew, 세계 무슬림 인구(2009)','https://www.pewresearch.org/wp-content/uploads/sites/7/2009/10/Muslimpopulation.pdf'],['바티칸 뉴스, 교황청 연감 2026','https://www.vaticannews.va/en/vatican-city/news/2026-03/new-data-from-annuario-pontificio-2026-shows-catholics-growing.html'],['2025 인구주택총조사 종교별 신자 수 보도','https://www.ggbn.co.kr/news/articleViewAmp.html?idxno=59498'],['2025 인구주택총조사 종교 결과 보도(뉴스앤조이)','https://www.newsnjoy.or.kr/news/articleView.html?idxno=400930'],['2015 인구주택총조사 보도(농민신문)','https://www.nongmin.com/article/20161222038936'],['총조사의 개신교 분류 보도(노컷뉴스)','https://m.nocutnews.co.kr/news/amp/4704429'],['한국갤럽 2025 조사 보도(서울경제)','https://www.sedaily.com/article/20025350'],['한국리서치 2024 조사 보도(불교평론)','https://www.budreview.com/news/articleView.html?idxno=20876'],['불교 종단 자체 집계 보도(CRS NEWS)','http://www.crs-news.com/13193'],['한국민족문화대백과, 동학',enc+'E0016857'],['한국민족문화대백과, 천도교',enc+'E0055821'],['한국민족문화대백과, 증산교',enc+'E0054020'],['한국민족문화대백과, 대종교',enc+'E0014791'],['한국민족문화대백과, 민족종교',enc+'E0020271'],['한국민족문화대백과, 대한불교조계종',enc+'E0015063'],['한국민족문화대백과, 태고종',enc+'E0061216'],['한국민족문화대백과, 대한불교천태종',enc+'E0015068'],['Adler, 종교 전통으로서의 유교','https://www2.kenyon.edu/Depts/Religion/Fac/Adler/Writings/Confucianism_as_Religious_Tradition.pdf'],['캐나다 백과사전, 바하이교','https://thecanadianencyclopedia.ca/en/article/bahai-faith'],['Wikipedia, 자이나교의 역사','https://en.m.wikipedia.org/wiki/History_of_Jainism'],['Wikipedia, 자라투스트라','https://en.wikipedia.org/wiki/Zoroaster']].map(s=>`<li><a href="${s[1]}">${s[0]}</a></li>`).join('');
+}
+</script></body></html>

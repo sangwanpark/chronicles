@@ -1,0 +1,42 @@
+const FAM={},N={},kids={};
+RAW.trim().split('\n').forEach(l=>{if(l[0]=='@'){const [k,t,d]=l.slice(1).split('|');FAM[k]=[t,d];return}
+const [id,par,kind,ko,or,st,en,when,where,who,desc,prev,c]=l.split('|');N[id]={id,par,kind,ko,or,st:st===''?null:+st,en:en===''?null:+en,when,where,who,desc,c,prev:(prev||'').split(';').filter(Boolean).map(x=>x.split(':'))};(kids[par]??=[]).push(id)});
+const famOf=id=>N[id]?famOf(N[id].par):id,E=s=>document.getElementById(s),link=(id,t)=>N[id]?`<a href="#t-${id}" data-go="${id}">${t||N[id].ko}</a>`:id;
+const REL={s:'이어받음·갈라져 나옴',r:'이름·체제를 바꿈',p:'정복·교체 또는 같은 지역의 앞 시대'};
+const next={};Object.values(N).forEach(n=>n.prev.forEach(([r,p])=>(next[p]??=[]).push(n.id)));
+const node=id=>{const n=N[id],c=kids[id]||[],d=M.deb.find(x=>x[0]==id),f=M.inf.filter(x=>x[1]==id).map(x=>link(x[0])),t=M.inf.filter(x=>x[0]==id).map(x=>link(x[1]));
+const rows=[['한자·영어',n.or],['시기',n.when],['지역',n.where],['인물',n.who],['앞선 흐름',n.prev.map(([r,p])=>`${link(p)} <span class="rl">${REL[r]}</span>`).join('<br>')],['다음 흐름',(next[id]||[]).map(x=>link(x)).join(', ')],['영향 받음',f.join(', ')],['영향 줌',t.join(', ')],['논쟁',d?`<a href="#d-${id}">${d[1]}</a>`:''],['바로가기',id=='kor'&&M.korea?`<a href="${M.korea}">한국사만 따로 보기</a>`:'']];
+return `<li id="t-${id}"><details><summary><span class="k ${n.kind}"><b>${n.ko}</b></span><span>${n.when}</span>${c.length?`<em>항목 ${c.length}</em>`:''}</summary><div class="d"><p>${n.desc}</p><dl>${rows.filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div>${c.length?`<ul>${c.map(node).join('')}</ul>`:''}</details></li>`};
+const fam=f=>`<div class="f" style="--c:var(--${f})"><h3>${FAM[f][0]}</h3><p>${FAM[f][1]}</p><ul>${kids[f].map(node).join('')}</ul></div>`;
+E('tree').innerHTML=`<div>${M.cols[0].map(fam).join('')}</div><div>${M.cols[1].map(fam).join('')}</div>`;
+const li=id=>E('t-'+id),det=l=>l.firstElementChild,all=()=>document.querySelectorAll('#tree li');
+const openUp=l=>{for(let p=l.parentElement.closest('li');p;p=p.parentElement.closest('li'))det(p).open=true};
+const clear=()=>document.querySelectorAll('.hit').forEach(x=>x.classList.remove('hit'));
+const go=id=>{const l=li(id);clear();openUp(l);det(l).open=true;l.classList.add('show','hit');const s=det(l).firstElementChild;s.focus({preventScroll:true});s.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+E('tree').addEventListener('click',e=>{const s=e.target.closest('summary');if(!s)return;e.preventDefault();const d=s.parentElement,l=d.parentElement;if(d.open&&l.classList.contains('show')){d.open=false;l.classList.remove('show')}else{d.open=true;l.classList.add('show')}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();go(a.dataset.go)}});
+E('all').onclick=()=>all().forEach(l=>{if(l.querySelector('ul'))det(l).open=true});
+E('none').onclick=()=>{clear();E('q').value='';E('msg').textContent='';all().forEach(l=>{det(l).open=false;l.classList.remove('show')})};
+const txt=n=>(n.ko+' '+n.or+' '+n.who+' '+n.desc).toLowerCase();
+E('q').oninput=e=>{clear();const v=e.target.value.trim().toLowerCase();if(!v){E('msg').textContent='';return}const h=Object.values(N).filter(n=>txt(n).includes(v));h.forEach(n=>{const l=li(n.id);openUp(l);l.classList.add('hit')});E('msg').textContent=h.length?`${h.length}개 항목을 표시했습니다. Enter를 누르면 첫 항목으로 갑니다.`:'일치하는 항목이 없습니다.'};
+E('q').onkeydown=e=>{if(e.key=='Enter'&&!e.isComposing){const v=e.target.value.trim().toLowerCase();if(!v)return;const a=Object.values(N),x=a.find(n=>n.ko.toLowerCase().includes(v))||a.find(n=>txt(n).includes(v));if(x)go(x.id)}};
+M.open.forEach(id=>{openUp(li(id));det(li(id)).open=true});openUp(li(M.show));det(li(M.show)).open=true;li(M.show).classList.add('show');
+// 시간순 그림: 눈금은 구간마다 간격이 다르다
+const svg=E('map');
+const draw=()=>{const W=svg.clientWidth;if(!W)return;const S=M.scale,x=y=>{let i=1;while(i<S.length-1&&y>S[i][0])i++;const [a,p]=S[i-1],[b,q]=S[i];return 7+(p+(Math.max(y,S[0][0])-a)/(b-a)*(q-p))*(W-14)},R=21,at={};let y=26,o='',b='';
+for(const f in FAM){const L=Object.values(N).filter(n=>n.c&&famOf(n.id)==f);if(!L.length)continue;y+=24;o+=`<text class="fam" x="2" y="${y}" style="fill:var(--${f})">${FAM[f][0]}</text>`;y+=4;
+for(const n of L){y+=R;at[n.id]=y;const X=x(n.st),Z=x(n.en),c=`var(--${f})`,w=n.ko.length*12.6+8,left=X-w-12>0&&(X>W*.5||Z+w+10>W),aft=!left&&Z+w+10<W,tx=left?X-10:aft?Z+9:X+10;
+if(M.sub?.[n.id])o+=`<text class="fam" x="2" y="${y+4}">${M.sub[n.id]}</text>`;
+const p=n.prev.find(q=>at[q[1]]&&famOf(q[1])==f);if(p)b+=`<path d="M${X} ${at[p[1]]}V${y}" stroke="${c}" stroke-width="2" ${p[0]=='p'?'stroke-dasharray="3 4" opacity=".75"':''} fill="none"/>`;
+b+=`<path d="M${X} ${y}H${Math.max(Z,X+3)}" stroke="${c}" stroke-width="${n.kind=='religion'?4:2}"/>`;
+o+=`<g role="button" tabindex="0" data-go="${n.id}" aria-label="${n.ko} 설명 보기"><rect x="${left?X-w-10:X-7}" y="${y-11}" width="${left?w+18:tx-X+w}" height="${R}" fill="transparent"/>${!left&&!aft?`<rect x="${X+6}" y="${y-9}" width="${w}" height="18" fill="${M.deep}"/>`:''}<circle cx="${X}" cy="${y}" r="4.5" fill="${M.deep}" stroke="${c}" stroke-width="3"/><text x="${tx}" y="${y+4}" text-anchor="${left?'end':'start'}">${n.ko}</text></g>`}}
+let g='';for(const t of W<620?M.mt:M.ticks)g+=`<path d="M${x(t)} 22V${y+12}" stroke="${M.grid}"/><text class="ax" x="${x(t)}" y="14" text-anchor="${x(t)<36?'start':x(t)>W-26?'end':'middle'}">${t<0?`기원전 ${-t}`:t==1?'기원전후':t+'년'}</text>`;
+svg.style.height=y+16+'px';svg.innerHTML=g+b+o};
+const ro=new ResizeObserver(draw);ro.observe(svg);draw();
+svg.onkeydown=e=>{const a=e.target.closest('[data-go]');if(a&&(e.key=='Enter'||e.key==' ')){e.preventDefault();go(a.dataset.go)}};
+E('flow').innerHTML=M.inf.map(([a,b,t])=>`<li><b>${link(a)}<i aria-hidden="true"></i>→ ${link(b)}</b>${t}</li>`).join('');
+E('debs').innerHTML=M.deb.map(d=>`<div class="q" id="d-${d[0]}"><h3>${d[1]}</h3><p>${d[2]}</p><p>${d[3]}</p><p class="z">${d[4]}</p></div>`).join('');
+const D=M.dur.map(k=>M.durname[k]||[N[k].ko,N[k].st,N[k].en]).map(([n,a,b])=>[n,b-a-(a<0&&b>0?1:0)]).sort((a,b)=>b[1]-a[1]);
+E('bars').innerHTML=D.map(r=>`<div class="bar"><div><span>${r[0]}</span><span>약 ${r[1].toLocaleString()}년</span></div><i style="width:${r[1]/D[0][1]*100}%"></i></div>`).join('');
+E('ev').innerHTML=M.ev.map(r=>`<tr><td>${r[0]}년</td><td>${r[1]}</td></tr>`).join('');
+E('srcs').innerHTML=M.src.map(s=>`<li><a href="${s[1]}">${s[0]}</a></li>`).join('');
