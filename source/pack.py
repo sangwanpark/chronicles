@@ -1,3 +1,4 @@
+# 깃허브 배포용: 클로드 아티팩트 주소를 상대 주소로 바꿔 저장소 맨 위 폴더에 쓴다
 import re,os
 A='https://claude.ai/artifact/'
 D={'XGopmLSVnPTSmdcq2Mnf9V':'world','5ZTj3nCtmvdRJKCeQM29kw':'korea','PG4MNQgRCxAQwMjSCye5o5':'religion','VHD14TW64zEhpdP9FVAwyN':'philosophy','QUZJgbqPtQw5zuZ7b8Ea6t':'art'}
@@ -9,5 +10,5 @@ def conv(h,up):
     d=re.search(r'<meta name="claude:search" content="([^"]*)">',h)
     return h.replace(d[0],f'<meta name="description" content="{d[1]}">')
 for k,v in S.items():
-    os.makedirs('site/'+v,exist_ok=True);open(f'site/{v}/index.html','w').write(conv(open(f'hist/out/{k}/index.html').read(),'../'))
-open('site/index.html','w').write(conv(open('hub/index.html').read(),''))
+    os.makedirs('../'+v,exist_ok=True);open(f'../{v}/index.html','w').write(conv(open(f'hist/out/{k}/index.html').read(),'../'))
+open('../index.html','w').write(conv(open('hub/index.html').read(),''))
