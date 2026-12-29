@@ -9,7 +9,8 @@ def nav(html,key):
     foot='<nav class="band more" aria-label="다른 계통도"><div class="in"><a href="%s">← 목차로</a>%s</div></nav>'%(HUB,''.join(f'<a href="{U}{u}">{t}</a>' for k,t,u in PAGES if k!=key))
     html=rp(html,'</main>',foot+'</main>')
     css='<style>.home{display:inline-flex;align-items:center;min-height:44px;margin:-8px 0 12px;padding:0 16px;border:1px solid #ffffff80;border-radius:6px;text-decoration:none;font-weight:600}.home:hover{background:#ffffff22}.more{background:var(--soft);padding-block:20px}.more .in{display:flex;flex-wrap:wrap;gap:4px 24px}.more a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}</style></head>'
-    return rp(html,'</head>',css)
+    from desk import desk
+    return desk(rp(html,'</head>',css),key,PAGES,U,HUB)
 CAT={'P':'정치','W':'전쟁·외교','C':'제도·문화','S':'사회·백성'}
 YES=['제1차 왕자의 난','제2차 왕자의 난','계유정난','수양대군에게 왕위를 넘김','을사사화','충녕대군','신해통공','진산 사건','신미양요','고종 강제 퇴위','국채보상운동','군대 해산']
 NO=['연잉군','삼정이정청']

@@ -1,11 +1,11 @@
 # 편을 더하거나 고칠 때는 P 목록만 바꾼다: 제목, 주소, 설명, 갈래, 바탕색, 최근 수정일
 U='https://claude.ai/artifact/'
-P=[('세계사','XGopmLSVnPTSmdcq2Mnf9V','여섯 지역의 문명과 나라가 이어지고 갈라진 흐름','서아시아·북아프리카, 유럽, 남·동남아시아, 동아시아(한국사 포함), 중앙유라시아, 아메리카·아프리카·오세아니아','#173a2f','2026-12-29'),
-('한국사','5ZTj3nCtmvdRJKCeQM29kw','고조선에서 오늘날의 남과 북까지','첫 나라, 삼국·가야, 남북국, 고려~대한제국(고려 34대·조선 27대 왕별 연표), 식민지와 독립운동, 현대','#4a1c28','2026-12-29'),
-('세계 종교','PG4MNQgRCxAQwMjSCye5o5','종교와 종파가 언제, 왜 갈라졌는가','아브라함, 인도, 이란, 동아시아, 한국, 그 밖의 전통','#0d3b45','2026-12-29'),
-('철학','VHD14TW64zEhpdP9FVAwyN','누가 누구의 생각을 이어받고 맞섰는가','고대 그리스·로마, 중세와 이슬람, 근대 서양, 현대 서양, 인도와 불교, 중국·한국·일본','#2b2550','2026-12-29'),
-('미술','QUZJgbqPtQw5zuZ7b8Ea6t','양식이 어떻게 이어지고 뒤집혔는가','선사·고대, 중세~18세기, 19세기, 20세기 이후, 아시아, 이슬람·아프리카·아메리카·오세아니아','#5a2413','2026-12-29')]
-rows=''.join(f'<li style="background:{c}"><a href="{U+u}"><strong>{t}</strong><span class="d"><b>{d}</b><span>{g}</span></span><time datetime="{w}">{w.replace("-",".")} 수정</time><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>' for t,u,d,g,c,w in P)
+P=[('세계사','XGopmLSVnPTSmdcq2Mnf9V','여섯 지역의 문명과 나라가 이어지고 갈라진 흐름','서아시아·북아프리카, 유럽, 남·동남아시아, 동아시아(한국사 포함), 중앙유라시아, 아메리카·아프리카·오세아니아','#173a2f','2026-12-30'),
+('한국사','5ZTj3nCtmvdRJKCeQM29kw','고조선에서 오늘날의 남과 북까지','첫 나라, 삼국·가야, 남북국, 고려~대한제국(고려 34대·조선 27대 왕별 연표), 식민지와 독립운동, 현대','#4a1c28','2026-12-30'),
+('세계 종교','PG4MNQgRCxAQwMjSCye5o5','종교와 종파가 언제, 왜 갈라졌는가','아브라함, 인도, 이란, 동아시아, 한국, 그 밖의 전통','#0d3b45','2026-12-30'),
+('철학','VHD14TW64zEhpdP9FVAwyN','누가 누구의 생각을 이어받고 맞섰는가','고대 그리스·로마, 중세와 이슬람, 근대 서양, 현대 서양, 인도와 불교, 중국·한국·일본','#2b2550','2026-12-30'),
+('미술','QUZJgbqPtQw5zuZ7b8Ea6t','양식이 어떻게 이어지고 뒤집혔는가','선사·고대, 중세~18세기, 19세기, 20세기 이후, 아시아, 이슬람·아프리카·아메리카·오세아니아','#5a2413','2026-12-30')]
+rows=''.join(f'<li style="background:{c}"><a href="{U+u}"><strong>{t}</strong><span class="d"><b>{d}</b><span>{"".join(f"<i>{x}</i>" for x in g.split(", "))}</span></span><time datetime="{w}">{w.replace("-",".")} 수정</time><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>' for t,u,d,g,c,w in P)
 open('index.html','w').write(f'''<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <title>연대기 모음</title>
@@ -24,6 +24,8 @@ a{{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr) auto 28p
 strong{{font-size:clamp(28px,3.4vw,38px)}}.d b,.d span{{display:block}}.d b{{font-weight:600;font-size:17px}}.d span{{font-size:15px;color:#ffffffcc}}time{{font-size:14px;color:#ffffffcc;white-space:nowrap}}
 svg{{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .15s}}a:hover{{background:#ffffff1c}}a:hover svg{{transform:translateX(5px)}}a:focus-visible{{outline:4px solid #ff7a59;outline-offset:-4px}}
 footer{{color:var(--sub);font-size:15px}}
+@media(min-width:1100px){{body{{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto}}header{{display:grid;grid-template-columns:auto minmax(0,1fr);gap:48px;align-items:end;padding:36px 3vw 30px}}h1{{margin:0}}main,ul{{display:grid}}ul{{grid-template-columns:repeat(5,minmax(0,1fr))}}li{{display:grid}}a{{grid-template-columns:minmax(0,1fr) 28px;grid-template-rows:auto auto 1fr auto;align-items:start;gap:18px 12px;padding:36px 1.8vw 28px 3vw;min-height:460px}}li+li a{{padding-left:1.8vw}}strong{{grid-column:1/-1;font-size:clamp(38px,3.2vw,58px)}}.d{{grid-column:1/-1;grid-row:2}}.d b{{font-size:19px;line-height:1.45;margin-bottom:16px}}.d span{{font-size:16px}}.d i{{display:block;font-style:normal;padding:7px 0;border-top:1px solid #ffffff2e}}time{{grid-row:4;align-self:center}}svg{{grid-row:4;grid-column:2}}footer{{padding:18px 3vw}}footer p{{max-width:none}}}}
+.d i{{font-style:normal}}@media(max-width:1099px){{.d i+i::before{{content:", "}}}}
 @media(max-width:760px){{a{{grid-template-columns:minmax(0,1fr) 28px}}.d,time{{grid-column:1}}svg{{grid-column:2;grid-row:1}}}}
 @media(prefers-reduced-motion:reduce){{svg{{transition:none}}}}
 </style></head><body>
